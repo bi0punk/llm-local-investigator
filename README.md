@@ -56,7 +56,7 @@ flowchart TD
     COLLECT --> SNAP
 ```
 
-- **app/graph_flow.py**: define el grafo LangGraph (nodos: `collect → rules → llm_preliminary → llm_final → persist → report`).
+- **app/graph_flow.py**: define el grafo LangGraph (nodos: `collect → rules → preliminary_llm → decide_extra → (extra_probes → final_llm | finalize_without_extra) → report → persist`).
 - **app/compat_graph.py**: implementación mínima de StateGraph si langgraph no está disponible.
 - **app/cli.py**: CLI con subcomandos.
 - **app/storage.py**: capa SQLite.
@@ -189,7 +189,7 @@ Smoke tests (`tests/test_smoke.py`): imports de módulos de `app`, subcomandos d
 CI — GitHub Actions (`.github/workflows/ci.yml`) sobre Python 3.12, disparado en push/PR a `main`/`master`:
 
 - **lint** — `ruff check .`.
-- **test** — `pytest -q`.
+- **test** — `pytest -q` tras instalar `requirements.txt`.
 
 ## Datos
 
